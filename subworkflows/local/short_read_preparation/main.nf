@@ -111,7 +111,7 @@ workflow SHORT_READ_PREPARATION {
 
         ch_cleaned_reads = ch_cleaned_reads.filter { rec ->
             if ( rec.reads == null ) {
-                log.warn("No short read left after short read filtering for ${rec.read_id} (sample ${rec.id})")
+                log.warn("No short read left after filtering ${rec.read_id} (sample ${rec.id})")
             }
             rec.reads != null
         }

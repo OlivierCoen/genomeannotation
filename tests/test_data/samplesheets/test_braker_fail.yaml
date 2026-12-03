@@ -1,0 +1,5 @@
+- sample: braker_example
+  genome: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/genome.X1.fail_ep.fa.gz
+  species: arabidopsis thaliana
+  training_proteins:
+    - https://raw.githubusercontent.com/Gaius-Augustus/BRAKER/master/example/proteins.fa

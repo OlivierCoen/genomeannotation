@@ -1,3 +1,7 @@
-- sample: arabidopsis_X0
+- sample: Col-CEN_v1.2.Chr1_5MB-7MB_pass
+  genome: https://raw.githubusercontent.com/nf-core/test-datasets/genomeassembler/A_thaliana_Col-0_2mb/Col-CEN_v1.2.Chr1_5MB-7MB.fasta.gz
+  species: 3702
+
+- sample: braker_test_genome_fail
   genome: https://raw.githubusercontent.com/Gaius-Augustus/BRAKER/master/example/genome.fa
   species: 3702

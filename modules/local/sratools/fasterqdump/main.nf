@@ -19,7 +19,7 @@ process SRATOOLS_FASTERQDUMP {
     output:
         record(
             id: id,
-            reads: files('*.fastq.gz')
+            reads: files('*.fastq.gz').toList()
         )
 
     topic:

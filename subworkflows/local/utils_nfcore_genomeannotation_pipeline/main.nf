@@ -261,14 +261,6 @@ def validateInputParameters(params) {
 }
 
 def validateSamplesheet( ch_samplesheet ) {
-    // if structural annotation is skipped, a gff must be provided for each sample in the samplesheet
-    if (params.skip_structural_annotation) {
-        ch_samplesheet.map { rec ->
-            if (!rec.reference_gff) {
-                error("GFF not found for sample ${rec.id}. When skipping structural annotation, a GFF must be provided for each sample in the samplesheet")
-            }
-        }
-    }
 
     // checking that supplied TSEBRA GTFs and TSEBRA hintfiles are in equal number whenever there are present
     ch_samplesheet.map { rec ->

@@ -4,21 +4,10 @@ process REPEATMODELER_REPEATMODELER {
     tag "$id"
     label 'process_high'
 
-    errorStrategy {
-        log.warn("RepeatModeler failed with exit status ${task.exitStatus} for ${id}")
-        if (task.ext.args && task.ext.args.contains('-LTRStruct')) {
-            log.info("RepeatModeler on ${id}: retrying without -LTRStruct argument")
-            task.ext.args = task.ext.args.replace('-LTRStruct', ' ')
-            return 'retry'
-        } else  {
-            return 'terminate'
-        }
-    }
-
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/46/4618e2da2755ead8794cee7e6fe99de4ef739a97364e08ba9fa8b2988cdba123/data':
-        'community.wave.seqera.io/library/repeatmodeler:2.0.9--7529329ebd736619' }"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+?         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/73/73de531343861190cb13ea6f16e2a3551f42e39955522729752beea763960b46/data'
+:         'community.wave.seqera.io/library/repeatmodeler:2.0.9--624f48df666d74a2' }"
 
     input:
         record(id: String, db: List<Path>)
@@ -45,7 +34,14 @@ process REPEATMODELER_REPEATMODELER {
 
     mv ${db_name}-families.stk  ${prefix}.stk || echo "Could not find stk file"
     mv ${db_name}-rmod.log      ${prefix}.log || echo "Could not find log file"
-    mv ${db_name}-families.fa   ${prefix}.fa  || (echo "Could not find families fasta file" && exit 0)
+
+    if [ -f ${prefix}.fa ]; then
+        mv ${db_name}-families.fa ${prefix}.fa
+    else
+        echo "Could not find families fasta file"
+        # making empty file so that the following step can skip the masking
+        touch fake.fa
+    fi
     """
 
     stub:

@@ -16,7 +16,7 @@ process SEQKIT_STATS {
          record(id: id, stats: file("*.tsv"))
 
     topic:
-         tuple(id, files("*.tsv"))                                                     >> 'seqkit_multiqc'
+         tuple(id, file("*.tsv"))                                                      >> 'seqkit_multiqc'
          tuple( "${task.process}", 'seqkit', eval("seqkit version | sed 's/^.*v//'") ) >> 'versions'
 
     script:

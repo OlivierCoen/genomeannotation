@@ -23,8 +23,8 @@ record Input {
     fasta: Path
     species: String
     mappings: List<Mapping>
-    short_read_mappings: List<Mapping>
-    long_read_mappings: List<Mapping>
+    short_read_mappings: List<Mapping>?
+    long_read_mappings: List<Mapping>?
     proteins_fasta: Path
     supplied_tsebra_gtfs: List<Path>
     supplied_tsebra_hintsfiles: List<Path>
@@ -37,6 +37,12 @@ workflow BRAKER3 {
 
     main:
 
+    // adding short_read_mappings and long_read_mappings entries if not present
+    ch_main = ch_input.map { rec -> rec + record(
+        short_read_mappings: rec.short_read_mappings ?: [],
+        long_read_mappings: rec.long_read_mappings ?: []
+    ) }
+
     // ----------------------------------------------------------
     // SHORT READ BAMS
     // ----------------------------------------------------------
@@ -45,9 +51,9 @@ workflow BRAKER3 {
     // MERGE MULTIPLE SHORT READ BAM FILES INTO A SINGLE BAM WHEN NECESSARY
     // ----------------------------------------------------------
 
-    ch_merge_me               = ch_input.filter{ rec -> rec.short_read_mappings.size() > 1 }
-    ch_not_no_merge           = ch_input.filter{ rec -> rec.short_read_mappings.size() == 1 }
-    ch_no_short_read_mappings = ch_input.filter{ rec -> rec.short_read_mappings.size() == 0 }
+    ch_merge_me               = ch_main.filter{ rec -> rec.short_read_mappings.size() > 1 }
+    ch_not_no_merge           = ch_main.filter{ rec -> rec.short_read_mappings.size() == 1 }
+    ch_no_short_read_mappings = ch_main.filter{ rec -> rec.short_read_mappings.size() == 0 }
 
     ch_samtools_merge_input = ch_merge_me.map{ rec ->
         def bams = rec.short_read_mappings.collect { r -> r.bam }.toSorted()
@@ -85,10 +91,10 @@ workflow BRAKER3 {
     // ----------------------------------------------------------
     // MERGE MULTIPLE BAM FILES INTO A SINGLE BAM WHEN NECESSARY
     // ----------------------------------------------------------
-
-    ch_isoseq_merge_me       = ch_input.filter{ rec -> rec.long_read_mappings.size() > 1 }
-    ch_isoseq_not_no_merge   = ch_input.filter{ rec -> rec.long_read_mappings.size() == 1 }
-    ch_no_long_read_mappings = ch_input.filter{ rec -> rec.long_read_mappings.size() == 0 }
+    
+    ch_isoseq_merge_me       = ch_main.filter{ rec -> rec.long_read_mappings.size() > 1 }
+    ch_isoseq_not_no_merge   = ch_main.filter{ rec -> rec.long_read_mappings.size() == 1 }
+    ch_no_long_read_mappings = ch_main.filter{ rec -> rec.long_read_mappings.size() == 0 }
 
     ch_isoseq_samtools_merge_input = ch_isoseq_merge_me.map{ rec ->
         def bams = rec.long_read_mappings.collect { r -> r.bam }.toSorted()
@@ -124,7 +130,7 @@ workflow BRAKER3 {
     // ASSOCIATING BRAKER RESULTS TO INPUT
     // ----------------------------------------------------------
 
-    ch_main = ch_input
+    ch_main = ch_main
                 .join(ch_braker_out, by: 'id', remainder: true)
                 .join(ch_isoseq_braker_out, by: 'id', remainder: true)
                 .filter{ rec -> rec.braker_gtf != null || rec.isoseq_braker_gtf != null } // keeping only records for which at least a braker gtf is present

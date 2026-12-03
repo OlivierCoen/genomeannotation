@@ -106,10 +106,10 @@ workflow REPORTING {
                             .mix( channel.topic('agat_stats_multiqc') )
                             .mix( channel.topic('agat_functs_tats_multiqc') )
                             .mix( channel.topic('busco_multiqc') )
+                            .unique() // duplicates may appear when -resume is used
 
     // making sure each multiqc file is emitted alone (not in a list) before grouping by
     def ch_multiqc_file_list = ch_multiqc_files
-                                .flatMap { id, item -> item instanceof Iterable ? item.collect{ file -> [id, file] } : [id, item] } 
                                 .groupBy()
                                 .combine( ch_collated_versions )
                                 .combine(

@@ -51,7 +51,7 @@ workflow LONG_READ_PREPARATION {
                         fastq: subrec.fastq
                     ) }
                 }
-
+ch_reads.view(tag: 'reads')
     // ---------------------------------------------------------------------
     // QUALITY CONTROL ON RAW READS
     // ---------------------------------------------------------------------
@@ -72,7 +72,7 @@ workflow LONG_READ_PREPARATION {
 
         ch_cleaned_reads = ch_cleaned_reads.filter { rec ->
             if ( rec.fastq == null ) {
-                log.warn("No long read left after short read filtering for ${rec.read_id} (sample ${rec.id})")
+                log.warn("No long read left after filtering ${rec.read_id} (sample ${rec.id})")
             }
             rec.fastq != null
         }

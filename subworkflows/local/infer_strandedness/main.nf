@@ -35,6 +35,7 @@ workflow INFER_STRANDEDNESS {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     def sample_size = 2e5 // samples 200000 reads
+    
     ch_sampled = SAMPLE_READS(
         ch_input.map { rec -> record(id: rec.read_id, reads: rec.reads) },
         sample_size

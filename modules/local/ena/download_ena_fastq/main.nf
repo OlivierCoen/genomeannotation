@@ -19,7 +19,7 @@ process DOWNLOAD_ENA_FASTQ {
     output:
         record(
             id: id,
-            reads: files('*.fastq.gz')
+            reads: files('*.fastq.gz').toList()
         )
 
     topic:

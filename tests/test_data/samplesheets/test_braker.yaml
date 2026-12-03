@@ -6,9 +6,11 @@
       short:
         - R1: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/RNAseq.1.fq.gz
           R2: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/RNAseq.2.fq.gz
-
-- sample: braker_example
-  genome: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/genome.X1.fail_ep.fa.gz
-  species: arabidopsis thaliana
-  training_proteins:
-    - https://raw.githubusercontent.com/Gaius-Augustus/BRAKER/master/example/proteins.fa
+        - R1: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/ERR16804971.interleaved.fastq
+      long:
+        - /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/ERR12063499.mapped.fastq.gz
+    bam:
+      short:
+        - http://bioinf.uni-greifswald.de/augustus/datasets/RNAseq.bam
+      long:
+        - /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/ERR12063495.sample.bam # ONT

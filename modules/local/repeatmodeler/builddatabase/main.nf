@@ -5,15 +5,18 @@ process REPEATMODELER_BUILDDATABASE {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/46/4618e2da2755ead8794cee7e6fe99de4ef739a97364e08ba9fa8b2988cdba123/data':
-        'community.wave.seqera.io/library/repeatmodeler:2.0.9--7529329ebd736619' }"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+?         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/73/73de531343861190cb13ea6f16e2a3551f42e39955522729752beea763960b46/data'
+:         'community.wave.seqera.io/library/repeatmodeler:2.0.9--624f48df666d74a2' }"
 
     input:
         record(id: String, fasta: Path)
 
     output:
-        record(id: id, db: files("${prefix}.*"))
+        record(
+            id: id, 
+            db: files("${prefix}.*").toList()
+        )
 
     topic:
         tuple( "${task.process}", 'repeatmodeler', eval("RepeatModeler --version | sed 's/RepeatModeler version //'") ) >> 'versions'
