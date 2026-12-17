@@ -62,9 +62,9 @@ workflow FUNCTIONAL_ANNOTATION {
 
         ch_main = ch_input.join( ch_eggnog_mapper_out, by: 'id' )
         // NOTE: the 'gff' key now holds the gff decorated by eggnog mapper
-        
+
     } else if ( "eggnogmapper3" in functional_annotators ) {
-    
+
         // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         // DOWNLOAD EGGNOG DB
         // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

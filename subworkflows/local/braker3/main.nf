@@ -91,7 +91,7 @@ workflow BRAKER3 {
     // ----------------------------------------------------------
     // MERGE MULTIPLE BAM FILES INTO A SINGLE BAM WHEN NECESSARY
     // ----------------------------------------------------------
-    
+
     ch_isoseq_merge_me       = ch_main.filter{ rec -> rec.long_read_mappings.size() > 1 }
     ch_isoseq_not_no_merge   = ch_main.filter{ rec -> rec.long_read_mappings.size() == 1 }
     ch_no_long_read_mappings = ch_main.filter{ rec -> rec.long_read_mappings.size() == 0 }

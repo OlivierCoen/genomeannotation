@@ -9,6 +9,6 @@
     #  short:
     #    - SRX5724416 # paired-end, Illumina, wt Col-0, ~ 1Gb
     #  long:
-    #    - SRX10931729 # Isoseq, ~1.1Gb, arabido seedlings, 
+    #    - SRX10931729 # Isoseq, ~1.1Gb, arabido seedlings,
   training_proteins:
     - https://raw.githubusercontent.com/Gaius-Augustus/BRAKER4/7a149212a8ae21548458362affb357bf14ed6ecf/test_data/proteins.fa

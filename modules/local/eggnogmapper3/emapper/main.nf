@@ -36,7 +36,7 @@ process EGGNOGMAPPER3_EMAPPER {
     def prefix          = task.ext.prefix               ?: "$id"
     def is_compressed   = fasta.extension == '.gz'      ? true                              : false
     def fasta_name      = is_compressed                 ? fasta.baseName                    : "$fasta"
-    // checking that the container engine (if any) is not docker 
+    // checking that the container engine (if any) is not docker
     if ( workflow.containerEngine == 'docker' ){
         error("The eggnog-mapper process is not compatible with docker, please use singularity instead")
     }

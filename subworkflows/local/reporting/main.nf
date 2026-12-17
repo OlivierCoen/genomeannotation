@@ -138,7 +138,7 @@ workflow REPORTING {
                                 def data_files = data[1]
                                 [meta, data_files, configs, logo, [], []]
                             }
-    
+
     ch_multiqc_out = MULTIQC ( ch_multiqc_input )
 
     emit:

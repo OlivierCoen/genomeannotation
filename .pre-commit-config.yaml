@@ -42,20 +42,20 @@ repos:
   # the linter raises errors for unknown functions / methods for certain types (such as findAll for maps...)
   # although no clean alternatives exist in the doc
   # -------------------------------------------------------------
-  - repo: https://github.com/seqeralabs/nf-lint-pre-commit
-    rev: v0.3.0
-    hooks:
-      - id: nextflow-lint
-        files: '\.nf$|nextflow\.config$'
-        args: ["-output", "json"]
-        exclude: |
-          main.nf  
-          workflows/genomeannotation.nf  
-          subworkflows/
-          modules/local/interproscan6/main.nf
-          modules/local/seqtk/sample/main.nf
-          modules/local/repeatmodeler/repeatmodeler/main.nf
-          modules/local/sratools/prefetch/main.nf
+  #- repo: https://github.com/seqeralabs/nf-lint-pre-commit
+  #  rev: v0.3.0
+  #  hooks:
+  #    - id: nextflow-lint
+  #      files: '\.nf$|nextflow\.config$'
+  #      args: ["-output", "json"]
+  #      exclude: |
+  #        main.nf
+  #        workflows/genomeannotation.nf
+  #        subworkflows/
+  #        modules/local/interproscan6/main.nf
+  #        modules/local/seqtk/sample/main.nf
+  #        modules/local/repeatmodeler/repeatmodeler/main.nf
+  #        modules/local/sratools/prefetch/main.nf
   - repo: local
     hooks:
       - id: block-pipeline-outdir

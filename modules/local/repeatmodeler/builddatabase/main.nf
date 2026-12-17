@@ -14,7 +14,7 @@ process REPEATMODELER_BUILDDATABASE {
 
     output:
         record(
-            id: id, 
+            id: id,
             db: files("${prefix}.*").toList()
         )
 
