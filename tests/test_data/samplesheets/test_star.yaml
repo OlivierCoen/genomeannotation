@@ -3,6 +3,6 @@
   species: Arabidopsis thaliana
   rnaseq:
     sra:
-      short_reads:
+      short:
         - SRX10300987 # paired-end
         - DRX645493 # single-end

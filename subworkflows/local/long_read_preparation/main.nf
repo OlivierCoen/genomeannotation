@@ -51,7 +51,7 @@ workflow LONG_READ_PREPARATION {
                         fastq: subrec.fastq
                     ) }
                 }
-ch_reads.view(tag: 'reads')
+
     // ---------------------------------------------------------------------
     // QUALITY CONTROL ON RAW READS
     // ---------------------------------------------------------------------

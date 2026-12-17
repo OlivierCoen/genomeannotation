@@ -16,7 +16,7 @@ process HELIXER_GET_LINEAGE {
     output:
         record(
             species: species,
-            helixer_lineage: env("HELIXER_LINEAGE") == 'None' ? null: env("HELIXER_LINEAGE")
+            helixer_lineage: env("HELIXER_LINEAGE") == 'None' ? null : env("HELIXER_LINEAGE")
         )
 
     topic:

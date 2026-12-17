@@ -41,7 +41,7 @@ process EARLGREY_EARLGREY {
     ################################################
     # CONFIGURATION OF REPEATMODELER / REPEATMASKER.....
     ################################################
-    # because RepeatMasker / RepeatMasker are really old-fashioned and overly complicated to configure
+    # because RepeatModeler / RepeatMasker are really old-fashioned and overly complicated to configure
     # we need to copy the scripts and their helper scripts to a writable location...
     # then and only then we can configure it and eventually use it...
 
@@ -111,16 +111,18 @@ process EARLGREY_EARLGREY {
     # RUN EARLGREY
     ################################################
 
-    exit_code=0
-
-    run_earlGrey.sh \\
+    earlGrey \\
         -g $fasta_name \\
         -o results \\
         -s ${prefix} \\
         -t ${task.cpus} \\
         -d yes \\
         ${args} \\
-        || exit_code=\$?
+        2>&1 | tee earlgrey.log
+
+    if grep -q "refined-cons.fa) does not exist" earlgrey.log ; then
+        exit 1
+    fi
 
     SOFTMASKED_OUTDIR="results/${prefix}_EarlGrey/${prefix}_summaryFiles"
     SOFTMASKED_OUTFILE=${prefix}.softmasked.fa

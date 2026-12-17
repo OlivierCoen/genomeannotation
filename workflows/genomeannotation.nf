@@ -34,7 +34,6 @@ record Samplesheet {
     supplied_short_read_sra_ids: List<String>
     supplied_long_read_sra_ids: List<String>
     training_proteins: List<Path>
-    mmseqs_db: String
     tsebra_gtfs: List<Path>
     tsebra_hintsfiles: List<Path>
     multiqc_report: Path
@@ -124,9 +123,7 @@ workflow GENOMEANNOTATION {
 
         ch_structural_annotation = STRUCTURAL_ANNOTATION (
             ch_main,
-            params.structural_annotator,
-            params.mmseqs_db,
-            params.skip_mmseqs_db_download
+            params.structural_annotator
         )
 
         // NOTE: in case the structural annotation is performed,

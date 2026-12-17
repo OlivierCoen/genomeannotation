@@ -251,17 +251,6 @@
                     "help_text": "Version of OrthoDB to use (without 'odb' or 'v'). Example: 13",
                     "fa_icon": "fas fa-database"
                 },
-                "skip_mmseqs_db_download": {
-                    "type": "boolean",
-                    "description": "Skip download of MMseqs2 protein database.",
-                    "fa_icon": "fas fa-hand-scissors"
-                },
-                "mmseqs_db": {
-                    "type": "string",
-                    "default": null,
-                    "description": "A string containing the name of one of the databases listed in the [mmseqs2 documentation](https://github.com/soedinglab/MMseqs2/wiki#downloading-databases). This database will be downloaded and formatted for eukaryotic genome annotation. Set to `UniRef50` by default.",
-                    "help_text": "mmseqs2 lists a large number of databases, not all of which are appropriate for use with MetaEuk. MetaEuk requires protein inputs, so you should select one of the Aminoacid or Profile options."
-                },
                 "min_prot_db_seq_length": {
                     "type": "integer",
                     "description": "Minimum sequence length for protein database",
@@ -285,7 +274,7 @@
                 "structural_annotator": {
                     "type": "string",
                     "description": "Tool to use for structural annotation",
-                    "enum": ["braker3", "helixer", "metaeuk"],
+                    "enum": ["braker3", "helixer"],
                     "default": "braker3"
                 }
             }
@@ -372,12 +361,6 @@
                     "help_text": "The following options are mutually exclusive: `eggnogmapper2` / `eggnogmapper3`, `interproscan6` / `interproscan5`. `interproscan5` is proposed as a legacy options, especially in case where bugs are encountered with `interproscan6`. `eggnogmapper2` is still proposed as the default option because `eggnogmapper3` can be run only with `apptainer` / `singularity` (and thus not with `docker` nor `conda`). If you plan on running the pipeline with `apptainer` or `singularity`, please try out `eggnogmapper3`!"
                 },
                 "eggnog_mapper_mode": {
-                    "type": "string",
-                    "enum": ["diamond", "pfam", "mmseqs"],
-                    "default": "diamond",
-                    "fa_icon": "fas fa-database"
-                },
-                "interproscan": {
                     "type": "string",
                     "enum": ["diamond", "pfam", "mmseqs"],
                     "default": "diamond",

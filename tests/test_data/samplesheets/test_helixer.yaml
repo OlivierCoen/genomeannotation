@@ -1,3 +1,3 @@
-- sample: arabidpsis thaliana
-  genome: https://raw.githubusercontent.com/Gaius-Augustus/BRAKER/master/example/genome.fa
+- sample: arabidpsis_thaliana
+  genome: /home/olivier/repositories/nf-genome-annotator/tests/test_data/data/genome.X1-4.pass_etp.fa.gz
   species: arabidopsis thaliana

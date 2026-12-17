@@ -192,7 +192,6 @@ workflow PREPARE_RNASEQ_DATA {
                         long_read_mappings: long_read_mappings
                         )
                 }
-                //.view()
 
     emit:
     ch_main

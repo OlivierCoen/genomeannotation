@@ -14,6 +14,10 @@ def getInterproscanVersion(){
     return "6.0.3.0"
 }
 
+def getInterproVersion(){
+    return "111.0"
+}
+
 
 // largely inspired from nf-cascade:
 // https://github.com/mahesh-panchal/nf-cascade
@@ -39,8 +43,9 @@ process INTERPROSCAN6 {
         tuple("interproscan", id, file("results/*.tsv", optional: true))  >> "additional_results"
         tuple("interproscan", id, file("results/*.xml", optional: true))  >> "additional_results"
         tuple("interproscan", id, file("results/*.json", optional: true)) >> "additional_results"
-        tuple("${task.process}", "nextflow",     getNextflowVersion())  >> "versions"
+        tuple("${task.process}", "nextflow",     getNextflowVersion())     >> "versions"
         tuple("${task.process}", "interproscan", getInterproscanVersion()) >> "versions"
+        tuple("${task.process}", "interpro",     getInterproVersion())     >> "versions"
 
     exec:
     def args    = task.ext.args ?: ""
@@ -102,7 +107,10 @@ process INTERPROSCAN6 {
     // ---------------------------------------------------
 
     // drop --input/--datadir and their values from the user-provided arg list
-    def ips_args = removeKeyValueArgs([args: args, excluded_args: ["--input", "--datadir"]])
+    def excluded_args = ["--input", "--datadir"]
+    def iprscan_args = removeKeyValueArgs([args: args, excluded_args: excluded_args])
+    def interpro_arg = args.contains("--interpro") ? "" : "--interpro ${getInterproVersion()}"
+    def globus_arg = args.contains("--globus") ? "" : "--globus"
 
     def resume_arg = workflowHasResumeFlag() ? "-resume" : ""
 
@@ -120,7 +128,9 @@ process INTERPROSCAN6 {
             resume_arg,
             "--input $fasta",
             "--datadir data",
-            ips_args.join(" "),
+            globus_arg,
+            interpro_arg,
+            iprscan_args.join(" "),
             "--outdir ${task.workDir}/results"
     ].minus("").join(" ")
 

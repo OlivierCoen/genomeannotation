@@ -63,13 +63,9 @@ Users can choose between multiple structural annotators:
 
 - **Braker3**
 - **Helixer**
-- **Metaeuk**
 
 > [!NOTE]
 > For technical reasons, **BRAKER4** is not yet available in **nf-core/genomeannotation**. We are actively working to overcome these limitations.
-
-> [!NOTE]
-> **Metaeuk** should be chosen only for small eurakyotic organisms.
 
 > [!WARNING]
 > **Helixer** relies on deep learning models, so inference is significantly faster when run on GPUs rather than CPUs.

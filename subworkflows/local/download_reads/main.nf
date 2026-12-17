@@ -54,7 +54,7 @@ workflow DOWNLOAD_READS {
     ch_downloaded_reads = ch_downloaded_sra.mix( ch_downloaded_ena )
 
     // replacing SRA ID by file simple name (SRR) here because multiple downloaded files may have the same SRA ID
-    ch_downloaded_reads = ch_downloaded_reads.map{ rec -> 
+    ch_downloaded_reads = ch_downloaded_reads.map{ rec ->
         def srr_id = rec.reads[0].simpleName.replaceAll(/_\d+/, '')
         rec + record(srr_id: srr_id)
     }
@@ -65,8 +65,8 @@ workflow DOWNLOAD_READS {
             ch_downloaded_reads.map { rec -> record(id: rec.srr_id, reads: rec.reads) },
             read_sampling_size
         )
-        ch_downloaded_reads = ch_downloaded_reads.join( 
-            ch_sampled_reads.map { rec -> record(srr_id: rec.id, reads: rec.reads) }, 
+        ch_downloaded_reads = ch_downloaded_reads.join(
+            ch_sampled_reads.map { rec -> record(srr_id: rec.id, reads: rec.reads) },
             by: 'srr_id'
         )
     }
@@ -87,7 +87,7 @@ workflow DOWNLOAD_READS {
                                     }
                                     .join(ch_downloaded_reads, by: 'sra_id')
                                     // there may be multiple items by the same sra_id in ch_downloaded_reads (but with different srr ids)
-                                    .unique() 
+                                    .unique()
                                     // replacing the experiment SRA ID by the SRR
                                     .map{ rec ->
                                         def read_id = rec.reads[0].simpleName.replaceAll(/_\d+/, '')
@@ -104,7 +104,7 @@ workflow DOWNLOAD_READS {
                                     .join(ch_downloaded_reads, by: 'sra_id')
                                     // replacing the experiment SRA ID by the actual SRR
                                     // changing key: 'reads' -> 'fastq'
-                                    .view(tag: 'after_join')
+
                                     .map{ rec ->
                                         def read_id = rec.reads[0].simpleName
                                         tuple(rec.id, record(id: read_id, fastq: rec.reads[0]))

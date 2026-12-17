@@ -42,16 +42,24 @@ workflow GENOME_MASKING {
 
         ch_rmodeler_out = REPEATMODELER( ch_rmodeler_db )
 
+        // replacing empty libraries by null
+        ch_rmodeler_out = ch_rmodeler_out.map{ rec ->
+            if ( rec.lib.splitFasta(limit: 1).size() == 0 ) {
+                rec + record(lib: null)
+            } else {
+                rec
+            }
+        }
+
         // sometimes repeat modeler does not find families
-        // the genome should not be masked in such cases
-        ch_rmodeler_out = ch_rmodeler_out
-                            .filter { rec ->
-                                def fasta_lines = rec.lib.splitText()
-                                if ( fasta_lines.size() == 0 ) {
-                                    log.warn("RepeatModeler did not find any families for sample ${rec.id}. Skipping masking of this sample.")
-                                }
-                                fasta_lines.size() > 0
-                            }
+        // logging this so that users are aware of this
+        ch_rmodeler_db
+            .join(ch_rmodeler_out, by: 'id', remainder: true)
+            .map { rec ->
+                if (rec.lib == null ) {
+                    log.warn("RepeatModeler did not find any families for sample ${rec.id}. Skipping masking of this sample.")
+                }
+            }
 
         ch_main = ch_input.join( ch_rmodeler_out, by: 'id' )
 
@@ -88,15 +96,15 @@ workflow GENOME_MASKING {
     // remainder: true recovers samples for which masking was not possible
     // in such cases, the genome used in the subsequent steps is the unmasked genome
     ch_masked = ch_input
-                .join( ch_masked, by: 'id', remainder: true ) 
+                .join( ch_masked, by: 'id', remainder: true )
                 .map{ rec ->
                     // storing the unmasked version
                     rec = rec + record(unmasked_fasta: rec.fasta)
                     if ( rec.softmasked ) {
-                        // replace the 'softmasked' field name by 'fasta' 
+                        // replace the 'softmasked' field name by 'fasta'
                         rec = rec.subMap(rec.keySet() - ['softmasked']) + record(fasta: rec.softmasked)
                     }
-                    rec   
+                    rec
                 }
 
     // records in ch_masked may have additional fields (like repeats_gff)

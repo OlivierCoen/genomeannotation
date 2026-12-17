@@ -1,7 +1,7 @@
 nextflow.enable.types = true
 
 include { HELIXER_GET_LINEAGE as GET_LINEAGE       } from '../../../modules/local/helixer/get_lineage'
-include { HELIXER_HELIXER     as RUN               } from '../../../modules/local/helixer/helixer'
+include { HELIXER_HELIXER     as RUN_HELIXER       } from '../../../modules/local/helixer/helixer'
 include { HELIXER_FETCHMODEL  as FETCH_MODEL       } from '../../../modules/local/helixer/fetch_model'
 
 /*
@@ -34,7 +34,7 @@ workflow HELIXER {
     ch_main = ch_input.join(ch_helixer_lineage, by: 'species')
 
     // Printing message for each sample where no helixer lineage could be found
-    ch_input
+    ch_main
         .filter { rec -> rec.helixer_lineage == null }
         .map { rec ->
             println "No Helixer lineage could be found for species ${rec.species}. Skipping structural annotation for this species."
@@ -70,7 +70,7 @@ workflow HELIXER {
                             models_path: rec.helixer_models_path
                         ) }
 
-    ch_helixer_out = RUN( ch_helixer_input )
+    ch_helixer_out = RUN_HELIXER( ch_helixer_input )
 
     ch_helixer_out = ch_helixer_out
                         .filter { rec ->

@@ -5,9 +5,9 @@ process REPEATMASKER_REPEATMASKER {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9f/9f55b93073469a6e7aea3b0db14cf8c7181528ccecfca7fc06a10ae16818cf47/data':
-        'community.wave.seqera.io/library/repeatmasker:4.2.4--eb5ce0b75f3001ca' }"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+?         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/18/1809789c5f0d4609498aaff2e0831feedda6faf00cc2e15da5bdeaf14a6f0fd4/data'
+:         'community.wave.seqera.io/library/repeatmasker:4.2.3--b9590f6ba259e758' }"
 
     input:
         record(
